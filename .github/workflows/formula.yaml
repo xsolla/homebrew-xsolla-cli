@@ -1,0 +1,40 @@
+name: Formula
+
+# Guards the one thing this tap ships. A release of the Xsolla CLI proposes the
+# formula as a pull request; this fails that pull request when the formula is
+# not where Homebrew reads it, or does not pass `brew style`.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Homebrew ignores a formula at the root once Formula/ exists, so a
+      # release that writes xsolla.rb there leaves installs on the old version.
+      - name: The only formula is Formula/xsolla.rb
+        run: |
+          found="$(git ls-files '*.rb' | sort)"
+          if [ "$found" != "Formula/xsolla.rb" ]; then
+            echo "::error::expected exactly Formula/xsolla.rb, found:"
+            printf '%s\n' "$found"
+            exit 1
+          fi
+
+      - name: Ruby syntax
+        run: ruby -c Formula/xsolla.rb
+
+  style:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: brew style
+        run: brew style Formula/xsolla.rb

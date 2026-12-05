@@ -98,11 +98,13 @@ Add `--verbose` to any command to see the request URL, headers, and response on 
 Some flows act as an operator, others as an end user. Pick per invocation:
 
 ```bash
-xsolla auth login --auth-context xsolla-id     # sign in as a player (Xsolla ID)
+xsolla auth login-xsolla-id                    # sign in as a player (Xsolla ID)
 xsolla webshop ... --auth-context xsolla-id    # run one command as that identity
 ```
 
 `publisher` is the default. Buyer-side `webshop` commands are made **as an end user** and need a player token, not a publisher credential — mixing the two is the most common source of confusing 403s.
+
+Some products have their own login. Sign in with `xsolla <product> login` (or `xsolla auth login --auth-context <product>`); that login is used only by that product's commands, is never sent to another host, and never becomes your default account. `XSOLLA_TOKEN` is not used for it.
 
 ### Testing safely
 
@@ -162,7 +164,7 @@ xsolla payments search-transactions \
 | `login` | Xsolla Login — user auth, JWT/OAuth 2.0, webhooks |
 | `inventory` | Player inventory and virtual currency balances |
 | `gamekeys` | Game Keys publishing and DRM code management |
-| `liveops`, `liveopsanalytics` | LiveOps campaigns and analytics |
+| `liveops` | LiveOps campaigns, promotions and coupons |
 | `cloudgaming`, `offerwall`, `merchant` | Cloud gaming, offerwall, merchant APIs |
 | `publisher` | Publisher Account, projects, API keys |
 | `webhook` | Simulate and receive Xsolla webhooks locally |
@@ -180,7 +182,7 @@ Run `xsolla <command> --help` for the full surface of any group.
 | `--json` | Emit pure JSON to stdout — for scripting and `jq` |
 | `--dry-run` | Preview actions without executing them |
 | `--verbose` | Echo request/response I/O to stderr (secrets redacted) |
-| `--auth-context` | `publisher` or `xsolla-id` for this invocation |
+| `--auth-context` | `publisher`, `xsolla-id`, or a product's own identity, for this invocation |
 | `--profile` | Switch between named configuration profiles |
 | `--log-level` | `error`, `warn`, `info`, `debug`, `trace` |
 
@@ -215,7 +217,7 @@ brew untap xsolla/xsolla-cli
 Every release publishes a `checksums.txt` covering all archives and SBOMs, signed with [cosign](https://github.com/sigstore/cosign) using keyless Sigstore signing. The signature is bound to the release workflow's GitHub OIDC identity, so it attests *which workflow built the binary* rather than merely that someone held a key:
 
 ```bash
-VERSION=1.9.4
+VERSION=1.10.1   # the version you installed: xsolla --version
 BASE="https://cdn.xsolla.net/xsolla-cli/v${VERSION}"
 
 curl -sO "${BASE}/checksums.txt"
