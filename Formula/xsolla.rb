@@ -5,21 +5,21 @@
 class Xsolla < Formula
   desc "Command-line interface for the Xsolla platform"
   homepage "https://developers.xsolla.com/doc/cli"
-  version "1.10.1"
+  version "1.11.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://cdn.xsolla.net/xsolla-cli/v1.10.1/xsolla_1.10.1_darwin_amd64.tar.gz"
-      sha256 "3695223280a1c9502e970d99a7cf28b7a6a9a52927d2fadd9617939e5828de48"
+      url "https://cdn.xsolla.net/xsolla-cli/v1.11.0/xsolla_1.11.0_darwin_amd64.tar.gz"
+      sha256 "e4344309840f314d12d46035047d9df1e8c955c73048eb10e18adbd912d0bd8f"
 
       define_method(:install) do
         bin.install "xsolla"
       end
     end
     if Hardware::CPU.arm?
-      url "https://cdn.xsolla.net/xsolla-cli/v1.10.1/xsolla_1.10.1_darwin_arm64.tar.gz"
-      sha256 "6aa171c0a18346d6310acbd7a36d76eee6df32e8b648ad58cdef5053b11ae949"
+      url "https://cdn.xsolla.net/xsolla-cli/v1.11.0/xsolla_1.11.0_darwin_arm64.tar.gz"
+      sha256 "1db4161bcff7469e52b7ad21cab454727baf871b82c23cc1bece60210a08316a"
 
       define_method(:install) do
         bin.install "xsolla"
@@ -29,15 +29,15 @@ class Xsolla < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://cdn.xsolla.net/xsolla-cli/v1.10.1/xsolla_1.10.1_linux_amd64.tar.gz"
-      sha256 "5772a7c8988f8004ab54b2b59e30b3fefe110bc0201eb79862864e13a413cd22"
+      url "https://cdn.xsolla.net/xsolla-cli/v1.11.0/xsolla_1.11.0_linux_amd64.tar.gz"
+      sha256 "57b68ba83889819d0282dea70b0a2711e1e9bd1612654c4ca2daa6abdffeacc8"
       define_method(:install) do
         bin.install "xsolla"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://cdn.xsolla.net/xsolla-cli/v1.10.1/xsolla_1.10.1_linux_arm64.tar.gz"
-      sha256 "330b683d9d301e10172ed19fd993d9032c77731d7de95abefc21c44bb239efc3"
+      url "https://cdn.xsolla.net/xsolla-cli/v1.11.0/xsolla_1.11.0_linux_arm64.tar.gz"
+      sha256 "4e837316e10b2cb65d6f2b3ed5cc14ef9a74c8d05cd4ec04bd5866452c97ef63"
       define_method(:install) do
         bin.install "xsolla"
       end
